@@ -1,0 +1,34 @@
+# FeCore
+
+The shared libraries that [Ecosystem](https://github.com/FeFilingsLLC/Ecosystem) is built on: file and
+environment access, protobuf helpers and clients, Linux and Windows host abstraction, mathematics,
+graphing, data access, and the packaging that produces the NuGet packages the harness consumes.
+
+| Package | What it gives you |
+|---|---|
+| `Fe.Core` | the base types, results and conventions everything else shares |
+| `Fe.Data` | data access and repositories |
+| `Fe.Environment` | environment and host discovery |
+| `Fe.FileManager`, `Fe.FileSystemRepository` | file-system abstractions and a repository over one |
+| `Fe.Linux`, `Fe.Attributes` | the host-specific layer the services resolve their paths and ports through |
+| `Fe.Graphs`, `Fe.Mathematics` | graph and numeric helpers |
+| `Fe.InferenceClient` | the client side of a model endpoint |
+| `Fe.Proto`, `Fe.EC2Manager`, `Fe.Ecosystem` | protobuf support, cloud and ecosystem helpers |
+| `Fe.MauiLib`, `Fe.Maui.Nuget`, `Fe.Nuget` | the packaging that turns these into consumable packages |
+
+## Status: pre-release
+
+The source is being brought across from the private tree these libraries were developed in. Until it
+lands, this repository is a placeholder: **it does not build yet**, and the package list above describes
+what will be here rather than what is here today.
+
+## Relationship to Ecosystem
+
+Ecosystem consumes these as **packages**, built from this repository. The two are released together: a
+harness release names the FeCore version it was built against, and a change here that alters a public
+type is a breaking change for it.
+
+## Licence
+
+**Not chosen yet.** Both repositories are public while that decision is open; nothing in either is
+licensed for reuse until it is made.
