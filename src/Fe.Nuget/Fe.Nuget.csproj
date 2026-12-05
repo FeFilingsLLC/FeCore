@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+    <PackageId>FeCore</PackageId>
+    <Version>1.0.0.0</Version>
+    <Authors>Roger Johnson</Authors>
+    <Company>FeFilings</Company>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <PackageOutputPath>../Bin/$(Configuration)/PackageOutputs/</PackageOutputPath>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <!--Dlls-->
+  <ItemGroup>
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.dll" PackagePath="/lib/netstandard2.0/" />
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.dll" PackagePath="/lib/net8.0-windows10.0.19041.0/" />
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.dll" PackagePath="/lib/net8.0-android34.0/" />
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.dll" PackagePath="/lib/net8.0/" />
+    
+    <None Pack="true" Include="../Bin/$(Configuration)/net8.0/*.dll" PackagePath="/lib/net8.0/" />
+  </ItemGroup>
+  
+  <!--Debug-->
+  <ItemGroup Condition="'$(Configuration)'=='Debug'">
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.pdb" PackagePath="/lib/netstandard2.0/" />
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.pdb" PackagePath="/lib/net8.0-windows10.0.19041.0/" />
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.pdb" PackagePath="/lib/net8.0-android34.0/" />
+    <None Pack="true" Include="../Bin/$(Configuration)/netstandard2.0/*.pdb" PackagePath="/lib/net8.0/" />
+    
+    <None Pack="true" Include="../Bin/$(Configuration)/net8.0/*.pdb" PackagePath="/lib/net8.0/" />
+  </ItemGroup>
+  
+  <!--Protobufs-->
+  <ItemGroup>
+    <None Pack="true" Include="../Fe.Proto/*.proto" PackagePath="/files/any/any/fecore/"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs" />
+  </ItemGroup>
+
+  <!-- ⚠️ DECLARED SO THE PACKAGE CARRIES THEM.
+       This project ships FeCore's assemblies as loose files, and NuGet writes a dependency into the
+       nuspec only from a PackageReference here. Without these, the nuspec's dependency group is
+       EMPTY and every consumer rediscovers at run time that it needs Google.Protobuf (Fe.Linux's
+       registry loads it the moment components are registered) and AWSSDK.S3 (the S3 client's
+       transport) — in a stack trace that names the CONSUMER rather than this package.
+       The set is the union of what the shipped projects themselves declare, at their exact
+       versions, so these cannot drift from the code they carry. -->
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.34.1" />
+    <PackageReference Include="Grpc.Core.Api" Version="2.76.0" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.76.0" />
+    <PackageReference Include="Grpc.HealthCheck" Version="2.76.0" />
+    <PackageReference Include="AWSSDK.S3" Version="4.0.19.4" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+    <Configurations>Debug;Release;</Configurations>
+    <OutputPath>../Bin/$(Configuration)/</OutputPath>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\Fe.Core\Fe.Core.csproj" />
+    <ProjectReference Include="..\Fe.Data\Fe.Data.csproj" />
+    <ProjectReference Include="..\Fe.Mathematics\Fe.Mathematics.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs" />
+  </ItemGroup>
+
+</Project>

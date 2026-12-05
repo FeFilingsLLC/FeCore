@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+    <PackageId>FeWin</PackageId>
+    <Version>1.0.0.0</Version>
+    <Authors>Roger Johnson</Authors>
+    <Company>FeFilings</Company>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <PackageOutputPath>../Bin/$(Configuration)/PackageOutputs/</PackageOutputPath>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <!--Dlls-->
+  <ItemGroup>
+    <None Pack="true" Include="../Bin/$(Configuration)/v4.8/*.dll" PackagePath="/lib/net48/" />
+  </ItemGroup>
+
+  <!--Debug-->
+  <ItemGroup Condition="'$(Configuration)'=='Debug'">
+    <None Pack="true" Include="../Bin/$(Configuration)/v4.8/*.pdb" PackagePath="/lib/net48/" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs" />
+  </ItemGroup>
+
+</Project>

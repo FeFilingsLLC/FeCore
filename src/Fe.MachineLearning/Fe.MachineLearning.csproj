@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+    <Configurations>Debug;Release;</Configurations>
+    <OutputPath>../Bin/</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Fe.Attributes\Fe.Attributes.csproj" />
+    <ProjectReference Include="..\Fe.Data\Fe.Data.csproj" />
+    <ProjectReference Include="..\Fe.Mathematics\Fe.Mathematics.csproj" />
+    <ProjectReference Include="..\Fe.Core\Fe.Core.csproj" />
+    <ProjectReference Include="..\Fe.Proto\Fe.Proto.csproj" />
+    <ProjectReference Include="..\Fe.TypeResolution\Fe.TypeResolution.csproj" />
+  </ItemGroup>
+
+</Project>
