@@ -30,5 +30,5 @@ type is a breaking change for it.
 
 ## Licence
 
-**Not chosen yet.** Both repositories are public while that decision is open; nothing in either is
-licensed for reuse until it is made.
+**Apache-2.0** — see [`LICENSE`](LICENSE). It includes an express patent grant, which is the clause that
+lets a company embed these libraries without a legal review of every contributor.
