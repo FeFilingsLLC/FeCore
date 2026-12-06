@@ -16,6 +16,28 @@ graphing, data access, and the packaging that produces the NuGet packages the ha
 | `Fe.Proto`, `Fe.EC2Manager`, `Fe.Ecosystem` | protobuf support, cloud and ecosystem helpers |
 | `Fe.MauiLib`, `Fe.Maui.Nuget`, `Fe.Nuget` | the packaging that turns these into consumable packages |
 
+## Building
+
+.NET **8 SDK**, any platform:
+
+```bash
+dotnet build FeCore.sln -c Release     # 16 projects
+```
+
+Four projects are in the tree but **not** in the solution, because they do not build in the source they
+came from:
+
+| Project | Why it is out |
+|---|---|
+| `Fe.Win`, `Fe.Win.Nuget` | target **.NET Framework 4.8** — Windows-only; build with `dotnet pack` on a Windows runner |
+| `Fe.MauiLib`, `Fe.Maui.Nuget` | target `net8.0-android34.0` — need the `android` workload |
+| `Fe.MachineLearning` (+ tests) | depends on generated `Fe.Proto.MachineLearning` types that are not in this tree |
+| `Fe.Core.UnitTests`, `Fe.Mathematics.UnitTests`, `Fe.MachineLearning.UnitTests` | their sources drifted from the libraries they test (`Matrix`, `Statistics`, `BayesProb` no longer resolve) |
+
+⚠️ **That last row is a real gap, not a tidy-up**: the package currently ships with **no tests in CI**.
+Repairing those projects is the first thing a contributor should take, because everything built on
+FeCore inherits whatever they would have caught.
+
 ## Status: pre-release
 
 The source is being brought across from the private tree these libraries were developed in. Until it

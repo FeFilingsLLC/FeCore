@@ -1,0 +1,81 @@
+name: build
+
+# FeCore is consumed by Ecosystem as a package, so a release here is a package on nuget.org: tag the
+# commit `v<semver>` and this builds, packs and publishes. Push and pull-request runs only prove the tree
+# builds — nothing reaches nuget.org without a tag.
+#
+# Publishing uses nuget.org **Trusted Publishing** (OIDC), not a stored API key: the job asks GitHub for a
+# signed token, exchanges it at nuget.org for an API key valid for one hour, and pushes. The nuget.org
+# policy for this repo must name this exact file (`build.yml`) and this environment (`release`).
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build
+        run: dotnet build FeCore.sln -c Release
+
+      # ⚠️ No `dotnet test` step yet, and that is a gap rather than a choice: the unit-test projects in
+      # this tree do not compile (their sources drifted from the libraries they test), so they are out of
+      # the solution. Repair them and add the step back — a library package with no tests is a promise
+      # nobody is checking.
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    # Must match the Environment on the nuget.org trusted-publishing policy; also a natural place to add
+    # required reviewers later, so a tag alone cannot ship a package.
+    environment: release
+    permissions:
+      contents: read
+      id-token: write          # lets this job ask GitHub for the OIDC token nuget.org validates
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Pack
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          # A tag that is not a version would otherwise publish something called "FeCore.latest".
+          echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+' || { echo "tag '$GITHUB_REF_NAME' is not a version"; exit 1; }
+          echo "packing $VERSION"
+          dotnet pack src/Fe.Nuget/Fe.Nuget.csproj -c Release -o out -p:Version="$VERSION"
+
+      # Order matters: the key lives one hour, so it is requested only now, immediately before the push.
+      - name: NuGet login (OIDC -> temporary API key)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          # nuget.org profile name, not the email. Set it as a repository *variable* (Settings ->
+          # Secrets and variables -> Actions -> Variables -> NUGET_USER).
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Publish to nuget.org
+        run: |
+          set -euo pipefail
+          ls -l out
+          dotnet nuget push "out/*.nupkg" \
+            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
