@@ -1,4 +1,4 @@
-namespace SB.Mathematics.UnitTests
+namespace Fe.Mathematics.UnitTests
 {
     public class MatrixTests
     {

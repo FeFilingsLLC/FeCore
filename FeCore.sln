@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.EC2Manager", "src\Fe. EC
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.Attributes", "src\Fe.Attributes\Fe.Attributes.csproj", "{F931957D-71F0-2B0C-3FB0-405B2F7DA333}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.Core.UnitTests", "src\Fe.Core.UnitTests\Fe.Core.UnitTests.csproj", "{D4020F88-1A7E-B6BF-4D15-1E531B772E8F}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.Core", "src\Fe.Core\Fe.Core.csproj", "{0F996BA3-4C53-88DD-8635-09BB778010FC}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.Data", "src\Fe.Data\Fe.Data.csproj", "{B4F2C95B-8431-ACE9-92D4-41C01C407FFD}"
@@ -24,6 +26,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.InferenceClient", "src\Fe.InferenceClient\Fe.InferenceClient.csproj", "{B232CDDC-2BBB-CBEC-2D72-BFC6E50F33D4}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.Linux", "src\Fe.Linux\Fe.Linux.csproj", "{60D5C67B-A01E-2FC2-1176-933424D1B479}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.Mathematics.UnitTests", "src\Fe.Mathematics.UnitTests\Fe.Mathematics.UnitTests.csproj", "{EB107B95-19A1-D8A8-F90C-2EE97B78ACC6}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Fe.Mathematics", "src\Fe.Mathematics\Fe.Mathematics.csproj", "{077B4D43-C99B-025C-0D82-4D9D13D14457}"
 EndProject
@@ -49,6 +53,10 @@ Global
 		{F931957D-71F0-2B0C-3FB0-405B2F7DA333}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F931957D-71F0-2B0C-3FB0-405B2F7DA333}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F931957D-71F0-2B0C-3FB0-405B2F7DA333}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4020F88-1A7E-B6BF-4D15-1E531B772E8F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4020F88-1A7E-B6BF-4D15-1E531B772E8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4020F88-1A7E-B6BF-4D15-1E531B772E8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4020F88-1A7E-B6BF-4D15-1E531B772E8F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0F996BA3-4C53-88DD-8635-09BB778010FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0F996BA3-4C53-88DD-8635-09BB778010FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0F996BA3-4C53-88DD-8635-09BB778010FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -85,6 +93,10 @@ Global
 		{60D5C67B-A01E-2FC2-1176-933424D1B479}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{60D5C67B-A01E-2FC2-1176-933424D1B479}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{60D5C67B-A01E-2FC2-1176-933424D1B479}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB107B95-19A1-D8A8-F90C-2EE97B78ACC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB107B95-19A1-D8A8-F90C-2EE97B78ACC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB107B95-19A1-D8A8-F90C-2EE97B78ACC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB107B95-19A1-D8A8-F90C-2EE97B78ACC6}.Release|Any CPU.Build.0 = Release|Any CPU
 		{077B4D43-C99B-025C-0D82-4D9D13D14457}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{077B4D43-C99B-025C-0D82-4D9D13D14457}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{077B4D43-C99B-025C-0D82-4D9D13D14457}.Release|Any CPU.ActiveCfg = Release|Any CPU

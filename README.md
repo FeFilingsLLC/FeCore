@@ -32,11 +32,14 @@ came from:
 | `Fe.Win`, `Fe.Win.Nuget` | target **.NET Framework 4.8** — Windows-only; build with `dotnet pack` on a Windows runner |
 | `Fe.MauiLib`, `Fe.Maui.Nuget` | target `net8.0-android34.0` — need the `android` workload |
 | `Fe.MachineLearning` (+ tests) | depends on generated `Fe.Proto.MachineLearning` types that are not in this tree |
-| `Fe.Core.UnitTests`, `Fe.Mathematics.UnitTests`, `Fe.MachineLearning.UnitTests` | their sources drifted from the libraries they test (`Matrix`, `Statistics`, `BayesProb` no longer resolve) |
+| `Fe.MachineLearning.UnitTests` | needs generated `Fe.Proto.MachineLearning` types that are not in this tree |
 
-⚠️ **That last row is a real gap, not a tidy-up**: the package currently ships with **no tests in CI**.
-Repairing those projects is the first thing a contributor should take, because everything built on
-FeCore inherits whatever they would have caught.
+**Tests run in CI**: `Fe.Core.UnitTests` and `Fe.Mathematics.UnitTests` were repaired (both had been
+broken for a long time — one referenced a `SB.Mathematics` project that no longer exists anywhere, the
+other lost its `using` along with it) and now execute on every push. Coverage is thin: two tests. One file,
+`MatrixTests.cs`, is excluded from compilation because it asserts that `matrix * vector` returns a
+`Vector` while the current API returns a `double`; which behaviour is intended is the owner's call, so it
+is kept in the tree with the exclusion documented in the project file rather than bent to fit.
 
 ## Status: pre-release
 
