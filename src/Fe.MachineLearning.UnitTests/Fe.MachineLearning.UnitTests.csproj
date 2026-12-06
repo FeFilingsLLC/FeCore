@@ -11,6 +11,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The test source uses Fe.Core, Fe.Mathematics and Fe.MachineLearning, and the project declared
+         none of them: it could not compile in the private tree either. -->
+    <ProjectReference Include="..\Fe.Core\Fe.Core.csproj" />
+    <ProjectReference Include="..\Fe.Mathematics\Fe.Mathematics.csproj" />
+    <ProjectReference Include="..\Fe.MachineLearning\Fe.MachineLearning.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.2" />
     <PackageReference Include="xunit" Version="2.4.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5">
