@@ -63,19 +63,43 @@ jobs:
           dotnet pack src/Fe.Nuget/Fe.Nuget.csproj -c Release -o out -p:Version="$VERSION"
 
       # Order matters: the key lives one hour, so it is requested only now, immediately before the push.
+      # continue-on-error because a broken trust policy must not be able to block a release: the next step
+      # states plainly which credential it is using, so a fallback publish is never silent.
       - name: NuGet login (OIDC -> temporary API key)
         id: login
+        continue-on-error: true
         uses: NuGet/login@v1
         with:
           # nuget.org profile name, not the email. Set it as a repository *variable* (Settings ->
           # Secrets and variables -> Actions -> Variables -> NUGET_USER).
           user: ${{ vars.NUGET_USER }}
 
+      - name: Choose credential
+        id: cred
+        env:
+          OIDC_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+          FALLBACK_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -n "${OIDC_KEY:-}" ]; then
+            echo "credential: OIDC trusted publishing"
+            printf '%s' "$OIDC_KEY" > "$RUNNER_TEMP/nuget.key"
+          elif [ -n "${FALLBACK_KEY:-}" ]; then
+            echo "::warning::OIDC exchange failed - publishing with the NUGET_API_KEY secret instead"
+            printf '%s' "$FALLBACK_KEY" > "$RUNNER_TEMP/nuget.key"
+          else
+            echo "::error::No credential. The OIDC exchange failed and secrets.NUGET_API_KEY is not set."
+            echo "  Fix the trusted-publishing policy (repository owner must be FeFilingsLLC, no hyphen),"
+            echo "  or add a nuget.org API key as the NUGET_API_KEY repository secret."
+            exit 1
+          fi
+          chmod 600 "$RUNNER_TEMP/nuget.key"
+
       - name: Publish to nuget.org
         run: |
           set -euo pipefail
           ls -l out
           dotnet nuget push "out/*.nupkg" \
-            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --api-key "$(cat "$RUNNER_TEMP/nuget.key")" \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
